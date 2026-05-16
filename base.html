@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'Fickle Memory Lab CRM' }}</title><link rel="stylesheet" href="/static/style.css"></head><body><div class="layout"><aside class="sidebar"><div class="brand">FICKLE<br>MEMORY LAB</div><div class="sub">CRM Archive System</div><nav class="nav"><a href="/">Dashboard</a><a href="/customers">Customers</a><a href="/capsules">Capsules</a><a href="/reminders">Reminders</a><a href="/storage">Storage</a><a href="/export/capsules.csv">Export CSV</a><a href="/logout">Logout</a></nav></aside><main class="main">{% block content %}{% endblock %}</main></div><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/static/sw.js").catch(function (err) {
+      console.log("Service worker registration failed:", err);
+    });
+  });
+}
+</script>
+</body></html>
